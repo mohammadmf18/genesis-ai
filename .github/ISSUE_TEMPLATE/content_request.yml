@@ -1,0 +1,17 @@
+name: Content request
+description: Suggest a lesson, correction, translation, or reference
+title: "[Content]: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / المقترح
+      description: Explain the requested content and its intended audience.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources / المصادر الأصلية
+      description: Link papers, standards, or official documentation when available.

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run smoke examples
+        run: |
+          python examples/01_foundations/hello_genesis.py
+          python examples/02_neural_network/xor_autodiff.py --steps 300
+          python examples/03_tokenizer/byte_tokenizer.py "مرحبا Genesis"
+          python examples/04_transformer/self_attention.py
+          python examples/05_dataset/build_corpus.py
+          python examples/06_training/train_bigram.py --length 40

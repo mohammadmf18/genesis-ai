@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+
+Files: src/* examples/* tests/* .github/* .gitignore .gitattributes .editorconfig .env.example pyproject.toml Makefile
+Copyright: 2026 Genesis AI contributors
+License: MIT
+
+Files: docs/* README.md ROADMAP.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md CITATION.cff releases/*
+Copyright: 2026 Genesis AI contributors
+License: CC-BY-4.0

@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem in code or documentation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please do not include secrets, personal data, or undisclosed vulnerabilities.
+        شكرًا لك. لا تضع أسرارًا أو بيانات شخصية أو ثغرات غير معلنة.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / الوصف
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction / خطوات التكرار
+      description: Give the smallest reproducible example.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / البيئة
+      description: OS and Python version
+    validations:
+      required: true
